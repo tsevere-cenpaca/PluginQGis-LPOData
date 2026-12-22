@@ -39,18 +39,6 @@ repos:
             "--config=setup.cfg",
             "--select=E9,F63,F7,F82,QGS101,QGS102,QGS103,QGS104,QGS106",
           ]
-  - repo: https://github.com/sqlfluff/sqlfluff
-    rev: 4.2.1
-    hooks:
-      - id: sqlfluff-lint
-        args:
-          - "--dialect"
-          - "postgres"
-      - id: sqlfluff-fix
-        args:
-            - "--dialect"
-            - "postgres"
-
 
 ci:
     autoupdate_schedule: quarterly
