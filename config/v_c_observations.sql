@@ -1,6 +1,6 @@
 BEGIN;
-DROP VIEW IF EXISTS exports.v_c_observations;
-CREATE VIEW exports.v_c_observations
+DROP VIEW IF EXISTS qgis_plugin.v_c_observations;
+CREATE VIEW qgis_plugin.v_c_observations
 AS SELECT
   sd.id_synthese,
   sd.unique_id_sinp AS sd_uuid,
@@ -10,7 +10,8 @@ AS SELECT
   ds.unique_dataset_id AS jdd_uuid,
   sd.entity_source_pk_value AS source_id_data,
   sd.cd_nom,
-  CAST(COALESCE(t.phylum, t.regne) AS varchar(255)) AS groupe_taxo,
+  t.cd_ref,
+  atr.valeur_attribut AS groupe_taxo,
   CAST(t.group1_inpn AS varchar(255)) AS group1_inpn,
   CAST(t.group2_inpn AS varchar(255)) AS group2_inpn,
   CAST(t.id_rang AS varchar(10)) AS id_rang,
@@ -25,6 +26,8 @@ AS SELECT
   sd.comment_description AS comment,
   sd.meta_update_date AS derniere_maj,
   sd.reference_biblio,
+  split_part(t.nom_vern, ', ', 1) AS nom_fr,
+  t.nom_valide AS nom_sci,
   CAST(EXTRACT(YEAR FROM sd.date_min) AS int) AS date_an,
   public.st_geometrytype(sd.the_geom_4326) AS type_geom,
   sd.id_nomenclature_valid_status = ANY (ARRAY[ref_nomenclatures.get_id_nomenclature(
@@ -42,6 +45,9 @@ FROM
   LEFT OUTER JOIN
     taxonomie.taxref AS t
   USING (cd_nom)
+  LEFT OUTER JOIN
+    taxonomie.cor_taxon_attribut AS atr
+  ON t.cd_ref = atr.cd_ref
   LEFT OUTER JOIN
     gn_meta.t_datasets AS ds
   USING (id_dataset)
