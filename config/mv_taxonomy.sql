@@ -2,8 +2,9 @@
  * 	   vue matérialisée permettant la consultation   *
  *     des listes de taxons par QGIS                 *
  *****************************************************/
-CREATE MATERIALIZED VIEW qgis_plugin.mv_taxonomy
+CREATE MATERIALIZED VIEW qgis_plugin.vm_taxonomy
 AS
+(
   WITH
   taxa
   AS (
@@ -90,5 +91,5 @@ AS
     )
     AS liste_object
   FROM
-    taxa;
-WITH DATA;
+    taxa
+WITH DATA);
