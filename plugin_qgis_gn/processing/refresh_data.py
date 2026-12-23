@@ -108,13 +108,13 @@ class RefreshData(BaseProcessingAlgorithm):
         """
         queries["status_columns"] = """SELECT 1 as id, parameter_value as status_columns
         from gn_commons.t_parameters
-        where parameter_name like 'plugin_qgis_lpo_status_columns'"""
+        where parameter_name like 'plugin_qgis_gn_status_columns'"""
 
         queries[
             "exclude_export_sinp"
         ] = """SELECT 1 as id, parameter_value as exclude_export_sinp
         from gn_commons.t_parameters
-        where parameter_name like 'plugin_qgis_lpo_exclude_export_sinp'"""
+        where parameter_name like 'plugin_qgis_gn_exclude_export_sinp'"""
 
         queries["export_views"] = """SELECT 1 AS id
      , ARRAY_AGG(

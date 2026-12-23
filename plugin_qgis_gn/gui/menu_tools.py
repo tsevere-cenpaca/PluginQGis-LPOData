@@ -14,8 +14,8 @@ from qgis.PyQt.QtGui import QIcon
 from qgis.PyQt.QtWidgets import QAction, QMenu
 
 # project
-from plugin_qgis_lpo.__about__ import __title__
-from plugin_qgis_lpo.processing.provider import (
+from plugin_qgis_gn.__about__ import __title__
+from plugin_qgis_gn.processing.provider import (
     ExtractData,
     ExtractDataObservers,
     ExtractExportData,
@@ -89,43 +89,43 @@ class MenuTools(QMenu):
         # -- Connections
         self.act_extract_data.triggered.connect(
             lambda: processing.createAlgorithmDialog(
-                f"plugin_qgis_lpo:{ExtractData().name()}"
+                f"plugin_qgis_gn:{ExtractData().name()}"
             ).show()
         )
         self.act_extract_data_observers.triggered.connect(
             lambda: processing.createAlgorithmDialog(
-                f"plugin_qgis_lpo:{ExtractDataObservers().name()}"
+                f"plugin_qgis_gn:{ExtractDataObservers().name()}"
             ).show()
         )
         self.act_extract_export_data.triggered.connect(
             lambda: processing.createAlgorithmDialog(
-                f"plugin_qgis_lpo:{ExtractExportData().name()}"
+                f"plugin_qgis_gn:{ExtractExportData().name()}"
             ).show()
         )
         self.act_state_of_knowledge.triggered.connect(
             lambda: processing.createAlgorithmDialog(
-                f"plugin_qgis_lpo:{StateOfKnowledge().name()}"
+                f"plugin_qgis_gn:{StateOfKnowledge().name()}"
             ).show()
         )
 
         self.act_summary_map.triggered.connect(
             lambda: processing.createAlgorithmDialog(
-                f"plugin_qgis_lpo:{SummaryMap().name()}"
+                f"plugin_qgis_gn:{SummaryMap().name()}"
             ).show()
         )
         self.act_summary_per_species.triggered.connect(
             lambda: processing.createAlgorithmDialog(
-                f"plugin_qgis_lpo:{SummaryTablePerSpecies().name()}"
+                f"plugin_qgis_gn:{SummaryTablePerSpecies().name()}"
             ).show()
         )
         self.act_summary_per_time_interval.triggered.connect(
             lambda: processing.createAlgorithmDialog(
-                f"plugin_qgis_lpo:{SummaryTablePerTimeInterval().name()}"
+                f"plugin_qgis_gn:{SummaryTablePerTimeInterval().name()}"
             ).show()
         )
         self.act_refresh_data.triggered.connect(
             lambda: processing.createAlgorithmDialog(
-                f"plugin_qgis_lpo:{RefreshData().name()}"
+                f"plugin_qgis_gn:{RefreshData().name()}"
             ).show()
         )
 

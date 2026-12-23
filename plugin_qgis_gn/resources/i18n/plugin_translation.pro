@@ -5,4 +5,4 @@ SOURCES= ../../plugin_main.py \
     ../../toolbelt/log_handler.py \
     ../../toolbelt/preferences.py
 
-TRANSLATIONS = plugin_qgis_lpo_en.ts
+TRANSLATIONS = plugin_qgis_gn_en.ts

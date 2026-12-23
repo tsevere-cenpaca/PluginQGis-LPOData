@@ -9,20 +9,20 @@ from qgis.core import QgsProcessingProvider, QgsSettings
 from qgis.PyQt.QtCore import QCoreApplication
 from qgis.PyQt.QtGui import QIcon
 
-from plugin_qgis_lpo.__about__ import __icon_dir_path__, __title__, __version__
-from plugin_qgis_lpo.processing.extract_data import ExtractData
-from plugin_qgis_lpo.processing.extract_data_observers import ExtractDataObservers
-from plugin_qgis_lpo.processing.extract_export_data import ExtractExportData
-from plugin_qgis_lpo.processing.refresh_data import RefreshData
-from plugin_qgis_lpo.processing.state_of_knowledge import StateOfKnowledge
-from plugin_qgis_lpo.processing.summary_map import SummaryMap
-from plugin_qgis_lpo.processing.summary_table_per_species import SummaryTablePerSpecies
-from plugin_qgis_lpo.processing.summary_table_per_time_interval import (
+from plugin_qgis_gn.__about__ import __icon_dir_path__, __title__, __version__
+from plugin_qgis_gn.processing.extract_data import ExtractData
+from plugin_qgis_gn.processing.extract_data_observers import ExtractDataObservers
+from plugin_qgis_gn.processing.extract_export_data import ExtractExportData
+from plugin_qgis_gn.processing.refresh_data import RefreshData
+from plugin_qgis_gn.processing.state_of_knowledge import StateOfKnowledge
+from plugin_qgis_gn.processing.summary_map import SummaryMap
+from plugin_qgis_gn.processing.summary_table_per_species import SummaryTablePerSpecies
+from plugin_qgis_gn.processing.summary_table_per_time_interval import (
     SummaryTablePerTimeInterval,
 )
 
 # project
-from plugin_qgis_lpo.toolbelt.log_handler import PlgLogger
+from plugin_qgis_gn.toolbelt.log_handler import PlgLogger
 
 # ##################################
 # ########## Classes ###############
@@ -66,7 +66,7 @@ class QgisLpoProvider(QgsProcessingProvider):
         :return: provider ID
         :rtype: str
         """
-        return "plugin_qgis_lpo"
+        return "plugin_qgis_gn"
 
     def name(self) -> str:
         """Returns the provider name, which is used to describe the provider

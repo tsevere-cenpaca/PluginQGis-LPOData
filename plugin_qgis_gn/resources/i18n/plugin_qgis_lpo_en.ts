@@ -25,7 +25,7 @@
     </message>
 </context>
 <context>
-    <name>wdg_plugin_qgis_lpo_settings</name>
+    <name>wdg_plugin_qgis_gn_settings</name>
     <message>
         <location filename="../../gui/dlg_settings.ui" line="14"/>
         <source>Traitement des données LPO - Settings</source>

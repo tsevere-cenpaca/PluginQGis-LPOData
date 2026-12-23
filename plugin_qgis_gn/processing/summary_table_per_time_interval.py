@@ -15,7 +15,7 @@
  ***************************************************************************/
 """
 
-from plugin_qgis_lpo.processing.processing_algorithm import BaseProcessingAlgorithm
+from plugin_qgis_gn.processing.processing_algorithm import BaseProcessingAlgorithm
 
 
 class SummaryTablePerTimeInterval(BaseProcessingAlgorithm):

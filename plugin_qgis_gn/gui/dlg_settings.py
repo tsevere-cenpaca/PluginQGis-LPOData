@@ -20,16 +20,16 @@ from qgis.PyQt.Qt import QUrl
 from qgis.PyQt.QtGui import QDesktopServices, QIcon
 
 # project
-from plugin_qgis_lpo.__about__ import (
+from plugin_qgis_gn.__about__ import (
     __icon_dir_path__,
     __title__,
     __uri_homepage__,
     __uri_tracker__,
     __version__,
 )
-from plugin_qgis_lpo.processing.refresh_data import RefreshData
-from plugin_qgis_lpo.toolbelt import PlgLogger, PlgOptionsManager
-from plugin_qgis_lpo.toolbelt.preferences import PlgSettingsStructure
+from plugin_qgis_gn.processing.refresh_data import RefreshData
+from plugin_qgis_gn.toolbelt import PlgLogger, PlgOptionsManager
+from plugin_qgis_gn.toolbelt.preferences import PlgSettingsStructure
 
 # ############################################################################
 # ########## Globals ###############
@@ -96,7 +96,7 @@ class ConfigOptionsPage(FORM_CLASS, QgsOptionsPageWidget):
     def openRefreshProcessing(self, parent):
         """Open refresh data processing algorithm and close settings window"""
         processing.createAlgorithmDialog(
-            f"plugin_qgis_lpo:{RefreshData().name()}"
+            f"plugin_qgis_gn:{RefreshData().name()}"
         ).show()
         parent.close()
 

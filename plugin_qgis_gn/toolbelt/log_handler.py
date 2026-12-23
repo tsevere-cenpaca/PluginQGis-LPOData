@@ -11,10 +11,10 @@ from qgis.gui import QgsMessageBar
 from qgis.PyQt.QtWidgets import QPushButton, QWidget
 from qgis.utils import iface
 
-import plugin_qgis_lpo.toolbelt.preferences as plg_prefs_hdlr
+import plugin_qgis_gn.toolbelt.preferences as plg_prefs_hdlr
 
 # project package
-from plugin_qgis_lpo.__about__ import __title__
+from plugin_qgis_gn.__about__ import __title__
 
 # ############################################################################
 # ########## Classes ###############

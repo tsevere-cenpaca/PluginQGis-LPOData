@@ -23,5 +23,5 @@ def classFactory(iface):  # noqa N802
 
     from .plugin_main import QgisLpoPlugin
 
-    # processing.run("plugin_qgis_lpo:RefreshData", {"DATABASE": "geonature_lpo"})
+    # processing.run("plugin_qgis_gn:RefreshData", {"DATABASE": "geonature_lpo"})
     return QgisLpoPlugin(iface)

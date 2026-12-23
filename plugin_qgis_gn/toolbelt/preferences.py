@@ -11,8 +11,8 @@ from dataclasses import asdict, dataclass, fields
 from qgis.core import QgsSettings
 
 # package
-import plugin_qgis_lpo.toolbelt.log_handler as log_hdlr
-from plugin_qgis_lpo.__about__ import __title__, __version__
+import plugin_qgis_gn.toolbelt.log_handler as log_hdlr
+from plugin_qgis_gn.__about__ import __title__, __version__
 
 # ############################################################################
 # ########## Classes ###############
