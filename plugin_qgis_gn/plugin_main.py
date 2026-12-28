@@ -304,5 +304,5 @@ class QgisGNPlugin:
             "status_columns",
             "export_views",
         ]
-        for variable in variable:
-            self._dbVariables.setValueiable, set()
+        for variable in variables:
+            self._dbVariables.setValue(variable, set())
