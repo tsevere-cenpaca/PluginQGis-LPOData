@@ -1,9 +1,9 @@
-from processing.gui.wrappers import WidgetWrapper
+from qgis.gui import QgsWidgetWrapper
 from qgis.PyQt.QtCore import QDate, Qt
 from qgis.PyQt.QtWidgets import QDateEdit
 
 
-class DateTimeWidget(WidgetWrapper):
+class DateTimeWidget(QgsWidgetWrapper):
     """
     QDateTimeEdit widget with calendar pop up
     """
