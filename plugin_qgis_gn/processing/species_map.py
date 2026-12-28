@@ -72,7 +72,7 @@ class MyCheckableComboBox(QComboBox):
                     return True
         return super().eventFilter(obj, event)
 
-    def checkedItemsData(self, role=Qt.UserRole):  # noqa N802
+    def checkedItemsData(self, role=Qt.ItemDataRole.UserRole):  # noqa N802
         """
         Returns the list of data for the checked items
         """
@@ -154,7 +154,7 @@ class CarteParEspece(QDialog):  # noqa N802
                     sci_item = QStandardItem()
                     sci_item.setCheckable(True)
                     sci_item.setText(nom_sci)
-                    sci_item.setData(cd_ref, Qt.UserRole)
+                    sci_item.setData(cd_ref, Qt.ItemDataRole.UserRole)
                     self.cbx_nom_sci.model().sourceModel().appendRow(
                         [sci_item, QStandardItem(sanitize_name(nom_sci))]
                     )
@@ -162,7 +162,7 @@ class CarteParEspece(QDialog):  # noqa N802
                     vern_item = QStandardItem()
                     vern_item.setCheckable(True)
                     vern_item.setText(nom_vern)
-                    vern_item.setData(cd_ref, Qt.UserRole)
+                    vern_item.setData(cd_ref, Qt.ItemDataRole.UserRole)
                     self.cbx_nom_vern.model().sourceModel().appendRow(
                         [vern_item, QStandardItem(sanitize_name(nom_vern))]
                     )
