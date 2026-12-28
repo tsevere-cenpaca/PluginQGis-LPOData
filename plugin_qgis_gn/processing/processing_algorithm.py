@@ -263,7 +263,7 @@ class BaseProcessingAlgorithm(QgsProcessingAlgorithm):
                     sélectionnez votre <u>connexion</u> à la base de données LPO"""
             ),
             "postgres",
-            defaultValue="geonature_lpo",
+            defaultValue="geonature",
             optional=False,
         )
         self.addParameter(database)

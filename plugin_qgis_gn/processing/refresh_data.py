@@ -89,7 +89,7 @@ class RefreshData(BaseProcessingAlgorithm):
         self._connection = self.parameterAsString(parameters, self.DATABASE, context)
         self._uri = uri_from_name(self._connection)
         taxonomy_query = """SELECT 1 as id, liste
-            FROM dbadmin.mv_taxonomy
+            FROM qgis_plugin.mv_taxonomy
             WHERE rang='{rank}'"""
         ranks = [
             "groupe_taxo",
