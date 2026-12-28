@@ -18,6 +18,7 @@ from qgis.core import (
     QgsProviderConnectionException,
     QgsProviderRegistry,
     QgsSettings,
+    Qgis,
 )
 from qgis.gui import QgisInterface
 from qgis.PyQt.QtCore import QCoreApplication, QLocale, QTranslator, QUrl
@@ -77,7 +78,7 @@ class QgisGNPlugin:
             / "i18n"
             / f"{__title__.lower()}_{self.locale}.qm"
         )
-        self.log(message=f"Translation: {self.locale}, {locale_path}", log_level=4)
+        self.log(message=f"Translation: {self.locale}, {locale_path}", log_level= Qgis.MessageLevel(4))
         if locale_path.exists():
             self.translator = QTranslator()
             self.translator.load(str(locale_path.resolve()))
@@ -182,7 +183,7 @@ class QgisGNPlugin:
             if "geonature" in postgres_metadata.dbConnections():
                 self.log(
                     message=f"Loading GeoNature required data",
-                    log_level=0,
+                    log_level=Qgis.MessageLevel(0),
                     push=True,
                     duration=60,
                 )
@@ -198,7 +199,7 @@ class QgisGNPlugin:
                 self.provider.refreshAlgorithms()
                 self.log(
                     message=f"Loading GeoNature terminated",
-                    log_level=0,
+                    log_level=Qgis.MessageLevel(0),
                     push=True,
                     duration=2,
                 )
@@ -206,7 +207,7 @@ class QgisGNPlugin:
         except QgsProviderConnectionException as exc:
             self.log(
                 message=self.tr("Houston, we've got a problem: {}".format(exc)),
-                log_level=2,
+                log_level=Qgis.MessageLevel(2),
                 push=True,
             )
             raise QgsProcessingException(
@@ -262,7 +263,7 @@ class QgisGNPlugin:
                     print(f"Removed menu: {menu_to_remove}")
                     break
             else:
-                self.log(message=f"Menu '{menu_to_remove}' not found.", log_level=4)
+                self.log(message=f"Menu '{menu_to_remove}' not found.", log_level=Qgis.MessageLevel(4))
             del self.main_menu
         except IndexError:
             pass
@@ -278,14 +279,14 @@ class QgisGNPlugin:
         try:
             self.log(
                 message=self.tr("Everything ran OK."),
-                log_level=3,
+                log_level=Qgis.MessageLevel(3),
                 push=False,
             )
 
         except Exception as err:
             self.log(
                 message=self.tr("Houston, we've got a problem: {}".format(err)),
-                log_level=2,
+                log_level=Qgis.MessageLevel(2),
                 push=True,
             )
 

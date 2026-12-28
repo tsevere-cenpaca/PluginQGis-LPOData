@@ -6,7 +6,7 @@ from functools import partial
 from typing import Callable
 
 # PyQGIS
-from qgis.core import QgsMessageLog, QgsMessageOutput
+from qgis.core import QgsMessageLog, QgsMessageOutput, Qgis
 from qgis.gui import QgsMessageBar
 from qgis.PyQt.QtWidgets import QPushButton, QWidget
 from qgis.utils import iface
@@ -28,7 +28,7 @@ class PlgLogger(logging.Handler):
     def log(
         message: str,
         application: str = __title__,
-        log_level: int = 0,
+        log_level: Qgis.MessageLevel = Qgis.MessageLevel(0),
         push: bool = False,
         duration: int = None,
         # widget
