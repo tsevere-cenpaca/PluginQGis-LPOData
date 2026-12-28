@@ -117,7 +117,7 @@ class SummaryMap(BaseProcessingAlgorithm):
                     COUNT(DISTINCT obs.id_synthese) FILTER (WHERE obs.mortalite) AS nb_mortalite,
                     STRING_AGG(DISTINCT obs.nom_vern, ', ') FILTER (WHERE obs.id_rang = 'ES') AS especes
                 FROM cor_area_synthese cas
-                JOIN src_lpodatas.v_c_observations obs
+                JOIN plugin_qgis.v_c_observations obs
                     ON obs.id_synthese = cas.id_synthese
                 WHERE {where_filters}
                 GROUP BY cas.id_area

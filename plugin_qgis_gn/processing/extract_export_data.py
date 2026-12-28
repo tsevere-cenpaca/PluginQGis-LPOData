@@ -75,7 +75,7 @@ class ExtractExportData(BaseProcessingAlgorithm):
                    , type_geom
                    , groupe_taxo
                    , geom AS geom
-              FROM src_lpodatas.v_c_observations AS obs
+              FROM plugin_qgis.v_c_observations AS obs
               WHERE st_intersects(obs.geom, {query_area}) AND {where_filters})
         SELECT export.*
         FROM {export_view} export

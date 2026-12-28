@@ -1,6 +1,6 @@
 """
 /***************************************************************************
-        ScriptsLPO : summary_map.py
+        ScriptsGN : summary_map.py
         -------------------
 
  ***************************************************************************/
@@ -49,7 +49,7 @@ class ExtractDataObservers(BaseProcessingAlgorithm):
 
         <p>
             Cet algorithme vous permet d'<strong>extraire des données d'observation</strong>
-            contenues dans la base de données LPO (couche PostGIS de type points) à partir d'une
+            contenues dans une base de données GN (couche PostGIS de type points) à partir d'une
             <strong>zone d'étude</strong> présente dans votre projet QGis (couche de type polygones).</p>
             <p><span style='color:#0a84db'><u>IMPORTANT</u> : Les <strong>étapes indispensables</strong> sont
             marquées d'une <strong>étoile *</strong> avant leur numéro. Prenez le temps de lire <u>attentivement</u>
@@ -65,7 +65,7 @@ class ExtractDataObservers(BaseProcessingAlgorithm):
         self._query = """SELECT
             obs.*,
             (r.champs_addi ->'from_vn')->>'id_universal' as id_observateur
-        FROM src_lpodatas.v_c_observations obs
+        FROM plugin_qgis.v_c_observations obs
             JOIN gn_synthese.synthese s on s.id_synthese=obs.id_synthese
             LEFT JOIN utilisateurs.t_roles r on s.id_digitiser=r.id_role
         WHERE

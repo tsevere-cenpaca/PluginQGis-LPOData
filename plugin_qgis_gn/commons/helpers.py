@@ -368,11 +368,11 @@ def load_layer(context: QgsProcessingContext, layer: QgsVectorLayer):
     """
     if context.project() is not None:
         root = context.project().layerTreeRoot()
-        plugin_lpo_group = root.findGroup("Résultats plugin LPO")
-        if not plugin_lpo_group:
-            plugin_lpo_group = root.insertGroup(0, "Résultats plugin LPO")
+        plugin_gn_group = root.findGroup("Résultats plugin GN")
+        if not plugin_gn_group_group:
+            plugin_gn_group = root.insertGroup(0, "Résultats plugin GN")
         context.project().addMapLayer(layer, False)
-        plugin_lpo_group.insertLayer(0, layer)
+        plugin_gn_group.insertLayer(0, layer)
 
 
 def execute_sql_queries(

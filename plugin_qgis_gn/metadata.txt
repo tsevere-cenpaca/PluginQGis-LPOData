@@ -1,11 +1,11 @@
 [general]
-name=Plugin LPO
-about=Awesome plugin for extracting and analyzing data from a LPO GeoNature database
+name=Plugin GN
+about=Awesome plugin for extracting and analyzing data from a GeoNature database
 category=Database
 hasProcessingProvider=True
 description=Various processing tools for extracting and analyzing data from a geonature database
 icon=resources/images/logo_lpo_carre.png
-tags=geonature,visionature,faune-france,postgresql,lpo,lpoaura
+tags=geonature,postgresql
 
 # credits and contact
 author=Pole DG.SI (LPOAuRA)

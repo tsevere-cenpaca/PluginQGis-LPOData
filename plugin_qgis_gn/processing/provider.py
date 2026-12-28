@@ -29,7 +29,7 @@ from plugin_qgis_gn.toolbelt.log_handler import PlgLogger
 # ##################################
 
 
-class QgisLpoProvider(QgsProcessingProvider):
+class QgisGNProvider(QgsProcessingProvider):
     """
     Processing provider class.
     """

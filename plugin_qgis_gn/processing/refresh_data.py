@@ -63,10 +63,10 @@ class RefreshData(BaseProcessingAlgorithm):
             self.DATABASE,
             self.tr(
                 f"""<strong style="color:#0a84db">BASE DE DONNÉES</strong> {required_text} :
-                    sélectionnez votre <u>connexion</u> à la base de données LPO"""
+                    sélectionnez votre <u>connexion</u> à la base de données Geonature"""
             ),
             "postgres",
-            defaultValue="geonature_lpo",
+            defaultValue="geonature",
             optional=False,
         )
         self.addParameter(database)

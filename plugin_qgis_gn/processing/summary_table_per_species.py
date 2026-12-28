@@ -108,7 +108,7 @@ class SummaryTablePerSpecies(BaseProcessingAlgorithm):
             , obs.id_rang
             , obs.groupe_taxo
             , obs.mortalite
-        FROM src_lpodatas.v_c_observations obs
+        FROM plugin_qgis.v_c_observations obs
         WHERE ST_intersects(obs.geom, {query_area})
         and {where_filters}),
     communes AS (

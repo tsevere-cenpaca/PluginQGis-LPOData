@@ -36,7 +36,7 @@ from plugin_qgis_gn.__about__ import (
 )
 from plugin_qgis_gn.gui.dlg_settings import PlgOptionsFactory
 from plugin_qgis_gn.gui.menu_tools import MenuTools
-from plugin_qgis_gn.processing.provider import QgisLpoProvider
+from plugin_qgis_gn.processing.provider import QgisGNProvider
 from plugin_qgis_gn.processing.qgis_processing_postgis import get_connection_name
 from plugin_qgis_gn.processing.species_map import CarteParEspece
 from plugin_qgis_gn.toolbelt import PlgLogger
@@ -46,7 +46,7 @@ from plugin_qgis_gn.toolbelt import PlgLogger
 # ##################################
 
 
-class QgisLpoPlugin:
+class QgisGNPlugin:
     def __init__(self, iface: QgisInterface):
         """Constructor.
 
@@ -60,7 +60,7 @@ class QgisLpoPlugin:
         self.action_settings: Optional[QAction] = None
         self.action_help_plugin_menu_documentation: Optional[QAction] = None
         self.especes_action: Optional[QAction] = None
-        self.provider: Optional[QgisLpoProvider] = None
+        self.provider: Optional[QgisGNProvider] = None
         self.log = PlgLogger().log
         self.iface: QgisInterface = iface
         self.tools_menu: Optional[QMenu] = None
@@ -87,7 +87,7 @@ class QgisLpoPlugin:
         """Set up plugin UI elements."""
 
         self.initSettings()
-        self.provider = QgisLpoProvider()
+        self.provider = QgisGNProvider()
         # self.main_menu = self.iface.pluginMenu().parent().addMenu(__title__)
 
         # settings page within the QGIS preferences menu

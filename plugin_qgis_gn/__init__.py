@@ -1,5 +1,5 @@
 #! python3  # noqa: E265
-"""init Qgis LPO Plugin"""
+"""init Qgis GN Plugin"""
 
 # ----------------------------------------------------------
 # Copyright (C) 2015 Martin Dobias
@@ -21,7 +21,7 @@ def classFactory(iface):  # noqa N802
     """
     # import processing
 
-    from .plugin_main import QgisLpoPlugin
+    from .plugin_main import QgisGNPlugin
 
-    # processing.run("plugin_qgis_gn:RefreshData", {"DATABASE": "geonature_lpo"})
-    return QgisLpoPlugin(iface)
+    # processing.run("plugin_qgis_gn:RefreshData", {"DATABASE": "geonature"})
+    return QgisGNPlugin(iface)
