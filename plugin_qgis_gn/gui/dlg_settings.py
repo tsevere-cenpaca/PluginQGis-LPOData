@@ -89,7 +89,7 @@ class ConfigOptionsPage(FORM_CLASS, QgsOptionsPageWidget):
         self.btn_refresh_data.pressed.connect(
             lambda: self.openRefreshProcessing(parent)
         )
-        self.log(f"TYPE PARENT {type(parent)}", log_level=0, push=True)
+        self.log(f"TYPE PARENT {type(parent)}", log_level=Qgis.MessageLevel(0), push=True)
         # load previously saved settings
         self.load_settings()
 
@@ -116,7 +116,7 @@ class ConfigOptionsPage(FORM_CLASS, QgsOptionsPageWidget):
         if __debug__:
             self.log(
                 message="DEBUG - Settings successfully saved.",
-                log_level=4,
+                log_level=Qgis.MessageLevel(4),
             )
 
     def load_settings(self):
